@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.expo/
+models/
+datasets/
+*.zip
+!mobile/package-lock.json
+.git/

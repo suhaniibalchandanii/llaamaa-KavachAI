@@ -1,0 +1,333 @@
+ Image kavach-ai-kavach Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 522B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 701B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.4s
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 154B done
+#5 DONE 0.0s
+
+#6 [frontend 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb done
+#6 DONE 0.0s
+
+#7 [stage-1 1/8] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 656B done
+#8 DONE 0.0s
+
+#9 [frontend 5/6] COPY mobile/ ./
+#9 CACHED
+
+#10 [frontend 2/6] WORKDIR /build
+#10 CACHED
+
+#11 [frontend 3/6] COPY mobile/package*.json ./
+#11 CACHED
+
+#12 [frontend 4/6] RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+#12 CACHED
+
+#13 [frontend 6/6] RUN npm run export -- --max-workers 2
+#13 CACHED
+
+#14 [stage-1 2/8] WORKDIR /app
+#14 CACHED
+
+#15 [stage-1 3/8] RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [stage-1 4/8] COPY requirements*.txt ./
+#16 CACHED
+
+#17 [stage-1 5/8] RUN pip install --no-cache-dir -r "requirements.txt"
+#17 1.129 Collecting fastapi==0.115.12 (from -r requirements.txt (line 1))
+#17 1.289   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#17 1.419 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 2))
+#17 1.526   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#17 1.589 Collecting python-multipart==0.0.20 (from -r requirements.txt (line 3))
+#17 1.629   Downloading python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+#17 1.692 Collecting librosa==0.11.0 (from -r requirements.txt (line 4))
+#17 1.734   Downloading librosa-0.11.0-py3-none-any.whl.metadata (8.7 kB)
+#17 1.799 Collecting soundfile==0.13.1 (from -r requirements.txt (line 5))
+#17 1.840   Downloading soundfile-0.13.1-py2.py3-none-manylinux_2_28_aarch64.whl.metadata (16 kB)
+#17 1.967 Collecting praat-parselmouth==0.4.6 (from -r requirements.txt (line 6))
+#17 2.084   Downloading praat_parselmouth-0.4.6.tar.gz (22.5 MB)
+#17 18.67      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.5/22.5 MB 1.1 MB/s eta 0:00:00
+#17 19.27   Installing build dependencies: started
+#17 44.25   Installing build dependencies: finished with status 'done'
+#17 44.25   Getting requirements to build wheel: started
+#17 44.37   Getting requirements to build wheel: finished with status 'done'
+#17 44.37   Preparing metadata (pyproject.toml): started
+#17 44.47   Preparing metadata (pyproject.toml): finished with status 'done'
+#17 44.81 Collecting scikit-learn==1.6.1 (from -r requirements.txt (line 7))
+#17 44.85   Downloading scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (18 kB)
+#17 44.95 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#17 45.08   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#17 45.33 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#17 45.36   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#17 45.42      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 2.5 MB/s eta 0:00:00
+#17 45.48 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#17 45.60   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#17 45.69 Collecting click>=7.0 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#17 45.72   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#17 45.78 Collecting h11>=0.8 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#17 45.83   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#17 45.92 Collecting audioread>=2.1.9 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 45.96   Downloading audioread-3.1.0-py3-none-any.whl.metadata (9.0 kB)
+#17 46.22 Collecting numba>=0.51.0 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 46.25   Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (2.8 kB)
+#17 46.63 Collecting numpy>=1.22.3 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 46.66   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#17 46.91 Collecting scipy>=1.6.0 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 46.95   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
+#17 46.97      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 2.8 MB/s eta 0:00:00
+#17 47.05 Collecting joblib>=1.0 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 47.17   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#17 47.24 Collecting decorator>=4.3.0 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 47.28   Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+#17 47.35 Collecting pooch>=1.1 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 47.39   Downloading pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+#17 47.54 Collecting soxr>=0.3.2 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 47.66   Downloading soxr-1.2.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (6.0 kB)
+#17 47.73 Collecting lazy_loader>=0.1 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 47.77   Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+#17 47.96 Collecting msgpack>=1.0 (from librosa==0.11.0->-r requirements.txt (line 4))
+#17 48.00   Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#17 48.34 Collecting cffi>=1.0 (from soundfile==0.13.1->-r requirements.txt (line 5))
+#17 48.39   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#17 48.46 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.6.1->-r requirements.txt (line 7))
+#17 48.49   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#17 48.56 Collecting pycparser (from cffi>=1.0->soundfile==0.13.1->-r requirements.txt (line 5))
+#17 48.60   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#17 48.73 Collecting cloudpickle>=3.0 (from joblib>=1.0->librosa==0.11.0->-r requirements.txt (line 4))
+#17 48.77   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#17 48.78 Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from lazy_loader>=0.1->librosa==0.11.0->-r requirements.txt (line 4)) (26.4)
+#17 48.93 Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.51.0->librosa==0.11.0->-r requirements.txt (line 4))
+#17 48.97   Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (5.1 kB)
+#17 49.05 Collecting platformdirs>=2.5.0 (from pooch>=1.1->librosa==0.11.0->-r requirements.txt (line 4))
+#17 49.09   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+#17 49.17 Collecting requests>=2.19.0 (from pooch>=1.1->librosa==0.11.0->-r requirements.txt (line 4))
+#17 49.27   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#17 49.34 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#17 49.38   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#17 51.37 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#17 51.42   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#17 51.47 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#17 51.50   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#17 51.60 Collecting anyio<5,>=3.6.2 (from starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#17 51.64   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#17 51.71 Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#17 51.74   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#17 52.22 Collecting charset_normalizer<4,>=2 (from requests>=2.19.0->pooch>=1.1->librosa==0.11.0->-r requirements.txt (line 4))
+#17 52.26   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#17 52.29      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 1.5 MB/s eta 0:00:00
+#17 52.47 Collecting urllib3<3,>=1.26 (from requests>=2.19.0->pooch>=1.1->librosa==0.11.0->-r requirements.txt (line 4))
+#17 52.51   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#17 52.58 Collecting certifi>=2023.5.7 (from requests>=2.19.0->pooch>=1.1->librosa==0.11.0->-r requirements.txt (line 4))
+#17 52.62   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#17 52.70 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#17 52.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.2/95.2 kB 1.5 MB/s eta 0:00:00
+#17 52.80 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#17 52.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 kB 351.8 kB/s eta 0:00:00
+#17 53.01 Downloading python_multipart-0.0.20-py3-none-any.whl (24 kB)
+#17 53.07 Downloading librosa-0.11.0-py3-none-any.whl (260 kB)
+#17 53.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.7/260.7 kB 1.2 MB/s eta 0:00:00
+#17 53.34 Downloading soundfile-0.13.1-py2.py3-none-manylinux_2_28_aarch64.whl (1.2 MB)
+#17 54.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.0 MB/s eta 0:00:00
+#17 54.65 Downloading scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (12.6 MB)
+#17 69.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 831.1 kB/s eta 0:00:00
+#17 69.55 Downloading audioread-3.1.0-py3-none-any.whl (23 kB)
+#17 69.68 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218 kB)
+#17 69.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 1.3 MB/s eta 0:00:00
+#17 69.89 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#17 69.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 1.5 MB/s eta 0:00:00
+#17 70.01 Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+#17 70.06 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#17 70.12 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#17 70.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 1.4 MB/s eta 0:00:00
+#17 70.46 Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+#17 70.50 Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (466 kB)
+#17 70.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 466.9/466.9 kB 952.9 kB/s eta 0:00:00
+#17 71.03 Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (3.5 MB)
+#17 73.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 1.5 MB/s eta 0:00:00
+#17 73.45 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (16.0 MB)
+#17 85.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 1.3 MB/s eta 0:00:00
+#17 85.74 Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+#17 85.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 1.9 MB/s eta 0:00:00
+#17 85.82 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#17 86.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 1.3 MB/s eta 0:00:00
+#17 86.25 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#17 87.63    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.6 MB/s eta 0:00:00
+#17 87.67 Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (33.1 MB)
+#17 117.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 33.1/33.1 MB 1.3 MB/s eta 0:00:00
+#17 117.3 Downloading soxr-1.2.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (225 kB)
+#17 117.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 225.7/225.7 kB 888.6 kB/s eta 0:00:00
+#17 117.5 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#17 117.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 1.6 MB/s eta 0:00:00
+#17 117.6 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#17 117.7 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#17 117.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 2.3 MB/s eta 0:00:00
+#17 117.7 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#17 117.8 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#17 118.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 721.6 kB/s eta 0:00:00
+#17 118.0 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#17 118.1 Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (58.3 MB)
+#17 168.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.3/58.3 MB 1.3 MB/s eta 0:00:00
+#17 168.9 Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+#17 168.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 3.0 MB/s eta 0:00:00
+#17 169.0 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#17 169.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 2.7 MB/s eta 0:00:00
+#17 169.1 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#17 169.1 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#17 169.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 2.7 MB/s eta 0:00:00
+#17 169.2 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#17 169.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 875.5 kB/s eta 0:00:00
+#17 169.3 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (245 kB)
+#17 169.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 245.2/245.2 kB 1.9 MB/s eta 0:00:00
+#17 169.5 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#17 169.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 2.6 MB/s eta 0:00:00
+#17 169.6 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#17 169.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 4.8 MB/s eta 0:00:00
+#17 169.8 Building wheels for collected packages: praat-parselmouth
+#17 169.8   Building wheel for praat-parselmouth (pyproject.toml): started
+#17 169.9   Building wheel for praat-parselmouth (pyproject.toml): finished with status 'error'
+#17 169.9   error: subprocess-exited-with-error
+#17 169.9   
+#17 169.9   × Building wheel for praat-parselmouth (pyproject.toml) did not run successfully.
+#17 169.9   │ exit code: 1
+#17 169.9   ╰─> [80 lines of output]
+#17 169.9       WARNING: '' not a valid package name; please use only .-separated package names in setup.py
+#17 169.9       /tmp/pip-build-env-imhg7yif/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+#17 169.9       !!
+#17 169.9       
+#17 169.9               ********************************************************************************
+#17 169.9               Please consider removing the following classifiers in favor of a SPDX license expression:
+#17 169.9       
+#17 169.9               License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)
+#17 169.9       
+#17 169.9               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+#17 169.9               ********************************************************************************
+#17 169.9       
+#17 169.9       !!
+#17 169.9         self._finalize_license_expression()
+#17 169.9       
+#17 169.9       
+#17 169.9       --------------------------------------------------------------------------------
+#17 169.9       -- Trying 'Ninja' generator
+#17 169.9       --------------------------------
+#17 169.9       ---------------------------
+#17 169.9       ----------------------
+#17 169.9       -----------------
+#17 169.9       ------------
+#17 169.9       -------
+#17 169.9       --
+#17 169.9       The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+#17 169.9       CMake Error: CMake was unable to find a build program corresponding to "Ninja".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+#17 169.9       -- Configuring incomplete, errors occurred!
+#17 169.9       --
+#17 169.9       -------
+#17 169.9       ------------
+#17 169.9       -----------------
+#17 169.9       ----------------------
+#17 169.9       ---------------------------
+#17 169.9       --------------------------------
+#17 169.9       -- Trying 'Ninja' generator - failure
+#17 169.9       --------------------------------------------------------------------------------
+#17 169.9       
+#17 169.9       
+#17 169.9       
+#17 169.9       --------------------------------------------------------------------------------
+#17 169.9       -- Trying 'Unix Makefiles' generator
+#17 169.9       --------------------------------
+#17 169.9       ---------------------------
+#17 169.9       ----------------------
+#17 169.9       -----------------
+#17 169.9       ------------
+#17 169.9       -------
+#17 169.9       --
+#17 169.9       The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+#17 169.9       CMake Error: CMake was unable to find a build program corresponding to "Unix Makefiles".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+#17 169.9       -- Configuring incomplete, errors occurred!
+#17 169.9       --
+#17 169.9       -------
+#17 169.9       ------------
+#17 169.9       -----------------
+#17 169.9       ----------------------
+#17 169.9       ---------------------------
+#17 169.9       --------------------------------
+#17 169.9       -- Trying 'Unix Makefiles' generator - failure
+#17 169.9       --------------------------------------------------------------------------------
+#17 169.9       
+#17 169.9                       ********************************************************************************
+#17 169.9                       scikit-build could not get a working generator for your system. Aborting build.
+#17 169.9       
+#17 169.9                       Building Linux wheels for Python 3.11 requires a compiler (e.g gcc).
+#17 169.9                 It can be installed using debian package manager:
+#17 169.9       
+#17 169.9       sudo apt-get install build-essential
+#17 169.9       
+#17 169.9                 To build compliant wheels, consider using the manylinux system described in PEP-513.
+#17 169.9                 Get it with "dockcross/manylinux-x64" docker image:
+#17 169.9       
+#17 169.9                   https://github.com/dockcross/dockcross#readme
+#17 169.9       
+#17 169.9                 For more details, please refer to scikit-build documentation:
+#17 169.9       
+#17 169.9                   http://scikit-build.readthedocs.io/en/latest/generators.html#linux
+#17 169.9       
+#17 169.9                       ********************************************************************************
+#17 169.9       [end of output]
+#17 169.9   
+#17 169.9   note: This error originates from a subprocess, and is likely not a problem with pip.
+#17 169.9   ERROR: Failed building wheel for praat-parselmouth
+#17 169.9 Failed to build praat-parselmouth
+#17 169.9 ERROR: Could not build wheels for praat-parselmouth, which is required to install pyproject.toml-based projects
+#17 170.2 
+#17 170.2 [notice] A new release of pip is available: 24.0 -> 26.3
+#17 170.2 [notice] To update, run: pip install --upgrade pip
+#17 ERROR: process "/bin/sh -c pip install --no-cache-dir -r \"$REQUIREMENTS\"" did not complete successfully: exit code: 1
+------
+ > [stage-1 5/8] RUN pip install --no-cache-dir -r "requirements.txt":
+169.9                       ********************************************************************************
+169.9       [end of output]
+169.9   
+169.9   note: This error originates from a subprocess, and is likely not a problem with pip.
+169.9   ERROR: Failed building wheel for praat-parselmouth
+169.9 Failed to build praat-parselmouth
+169.9 ERROR: Could not build wheels for praat-parselmouth, which is required to install pyproject.toml-based projects
+170.2 
+170.2 [notice] A new release of pip is available: 24.0 -> 26.3
+170.2 [notice] To update, run: pip install --upgrade pip
+------
+Dockerfile:13
+
+--------------------
+
+  11 |     ARG REQUIREMENTS=requirements.txt
+
+  12 |     COPY requirements*.txt ./
+
+  13 | >>> RUN pip install --no-cache-dir -r "$REQUIREMENTS"
+
+  14 |     COPY backend backend
+
+  15 |     COPY ml ml
+
+--------------------
+
+failed to solve: process "/bin/sh -c pip install --no-cache-dir -r \"$REQUIREMENTS\"" did not complete successfully: exit code: 1
+

@@ -1,0 +1,1 @@
+{"expo":{"name":"Kavach AI","slug":"kavach-ai","version":"1.0.0","orientation":"portrait","web":{"bundler":"metro","output":"single"},"plugins":[["expo-av",{"microphonePermission":"Allow Kavach AI to analyse audio you choose to record."}]]}}

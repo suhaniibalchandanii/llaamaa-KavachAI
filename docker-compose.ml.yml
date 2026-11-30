@@ -1,0 +1,5 @@
+services:
+  kavach:
+    build:
+      args:
+        REQUIREMENTS: requirements-ml.txt
